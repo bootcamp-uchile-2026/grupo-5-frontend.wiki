@@ -12,6 +12,7 @@
 | Registro con nombre, apellido y novedades | #31 |
 | Acceso según perfil: "Mi perfil de librero" solo para LIBRERO | HU-013, #332 |
 | Favoritos guardados en la cuenta | HU-014 |
+| Repositorio ordenado: sin el sitio HTML del Hito 1 (queda en el tag hito-1), sin archivos generados y sin código sin uso | Orden-repo |
 
 ## Pendientes para la Entrega Final
 
@@ -25,7 +26,6 @@
 | Mi cuenta: historial, seguimiento y cancelación de pedidos | Diseño (UX) | Media |
 | Comunidad, Descubrir, Recomendaciones y Biblioteca | Diseño (UX) | Baja |
 | Revisar la versión mobile contra los diseños mobile | Diseño mobile en alta (UX) | Media |
-| Borrar el código sin uso (estilos de la versión HTML, `FiltroDesplegable.tsx`, archivos de la plantilla de Vite) | Frontend | Baja |
 
 ## Para UX/UI
 

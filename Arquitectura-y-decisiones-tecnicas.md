@@ -47,7 +47,8 @@ react-app/
 | `/confirmacion-compra` | Confirmación. Necesita los datos del pedido recién creado | Libre |
 | `/mi-cuenta` | En construcción (sin diseño) | Requiere sesión |
 | `/mi-perfil-librero` | Perfil del librero con sesión iniciada | Requiere el perfil LIBRERO |
-| `/comunidad`, `/descubrir`, `/recomendaciones`, `/biblioteca` | En construcción (sin diseño) | Libre |
+| `/comunidad` | En construcción: sus tres opciones (Conversaciones, Reseñas Comunidad y Club de Lectura) aún no tienen diseño | Libre |
+| `/descubrir`, `/recomendaciones`, `/biblioteca` | Quedaron del primer sitemap; ningún menú las enlaza y se quitarán | Libre |
 | Cualquier otra | Página no encontrada | Libre |
 
 El carrito (panel lateral) y el inicio de sesión y registro (modal) están disponibles en todas las vistas.

@@ -6,7 +6,7 @@ Requisitos de la Aplicación Web según el documento "Entrega - Hito 3", con su 
 
 | Requisito | Estado | Dónde verlo |
 | --- | --- | --- |
-| Vistas Home, Catálogo, Ficha de producto, Carrito y Checkout | Listo, en alta fidelidad (el Carrito según el wireframe) | [Pantallas](Pantallas-disenadas-vs-implementadas) |
+| Vistas Home, Catálogo, Ficha de producto, Carrito y Checkout | Listo. Home, Catálogo, Ficha y Checkout en alta fidelidad; el Carrito sigue el wireframe y está pendiente de pasar a alta | [Pantallas](Pantallas-disenadas-vs-implementadas) |
 | Componentes reutilizables a partir del UI Kit | Listo. Los colores, la tipografía, los radios y las sombras de `tokens.css` son los del UI Kit | [Arquitectura](Arquitectura-y-decisiones-tecnicas#ui-kit) |
 | Formularios con sus validaciones | Listo para los formularios diseñados. Falta "Dejar una reseña" y el pago con tarjeta | [Formularios](Formularios) |
 | Navegación entre vistas | Listo | [Arquitectura](Arquitectura-y-decisiones-tecnicas#rutas) |

@@ -18,8 +18,8 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 | Ficha de libro | 3516:27850 | Sí | Alta | API: libro, recomendaciones y reseñas de libreros, reseñas de lectores y relacionados |
 | Perfil del librero | 3516:27619 (Gregorio Samsa) | Sí, para todos los libreros | Alta | API: `GET /libreros/{slug}` |
 | Mi perfil de librero | Mismo diseño | Sí | Alta | API: `GET /libreros/yo` |
-| Carrito (panel lateral) | Wireframe | Sí | Wireframe | API con sesión; local como invitado |
-| Iniciar sesión y crear cuenta (modal) | Wireframe | Sí | Wireframe | API |
+| Carrito (panel lateral) | 3388:56304 | Sí, según el wireframe | Wireframe: pendiente de pasar a alta | API con sesión; local como invitado |
+| Iniciar sesión y crear cuenta (modal) | 3408:8870 | Sí, según el wireframe | Wireframe: pendiente de pasar a alta | API |
 | "¡Ya casi estás dentro!" | Wireframe | Sí | Wireframe | El correo de verificación aún no se envía |
 | Cuenta verificada | Wireframe | El componente está hecho, pero no se muestra | — | Falta integrar `POST /auth/verificar-email` |
 | Checkout: iniciar sesión | 1651:17178 | Sí | Alta | API |
@@ -32,8 +32,8 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 | Pago con tarjeta | Sin diseño | No | — | `POST /pagos` disponible |
 | Dejar una reseña | Sin diseño | No | — | `POST /libros/{id}/resenas` disponible |
 | Mi cuenta | Sin diseño | En construcción | — | Pedidos, seguimiento y cancelación disponibles en la API |
-| Comunidad, Descubrir, Recomendaciones y Biblioteca | Sin diseño | En construcción | — | Club de lectura disponible en la API |
-| Versión mobile | Wireframes mobile | Adaptación responsiva propia | Sin revisión contra el diseño mobile | — |
+| Comunidad (Conversaciones, Reseñas Comunidad y Club de Lectura) | Sin diseño | En construcción | — | Club de lectura disponible en la API |
+| Pantallas angostas (responsive) | El diseño web es de escritorio; el diseño mobile corresponde a la app Mobile | Adaptación propia, revisada a 375 px | — | — |
 
 Estados que agregamos aunque no estaban diseñados: carga, error con "Reintentar", "Sin stock", "Acceso denegado", "Datos de quien retira" (invitado que retira en tienda) y los mensajes de error de cada campo.
 
@@ -53,4 +53,4 @@ Estados que agregamos aunque no estaban diseñados: carga, error con "Reintentar
 | Olvidé mi contraseña | Pendiente de diseño (la API ya tiene el servicio) |
 | Acceso con Google o Facebook | Pendiente: faltan las credenciales de Google y Facebook |
 | Mi cuenta (historial, seguimiento y cancelación de pedidos) | Pendiente de diseño |
-| Comunidad y club de lectura | Pendiente de diseño |
+| Comunidad: Conversaciones, Reseñas Comunidad y Club de Lectura | Pendiente de diseño |

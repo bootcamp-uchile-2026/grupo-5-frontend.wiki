@@ -24,8 +24,9 @@
 | "Olvidé mi contraseña" y verificación de correo | Diseño (UX) | Media |
 | Acceso con Google y Facebook | Credenciales de Google y Facebook | Baja |
 | Mi cuenta: historial, seguimiento y cancelación de pedidos | Diseño (UX) | Media |
-| Comunidad, Descubrir, Recomendaciones y Biblioteca | Diseño (UX) | Baja |
-| Revisar la versión mobile contra los diseños mobile | Diseño mobile en alta (UX) | Media |
+| Pasar a alta fidelidad el Carrito (3388:56304) y el modal de inicio de sesión y registro (3408:8870) | Frontend | Alta |
+| Comunidad: Conversaciones, Reseñas Comunidad y Club de Lectura | Diseño (UX) | Baja |
+| Quitar las rutas del primer sitemap (`/descubrir`, `/recomendaciones`, `/biblioteca`), que ya no existen en el diseño | Frontend | Baja |
 
 ## Para UX/UI
 

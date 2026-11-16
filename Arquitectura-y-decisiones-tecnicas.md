@@ -48,7 +48,7 @@ react-app/
 | `/mi-cuenta` | En construcción (sin diseño) | Requiere sesión |
 | `/mi-perfil-librero` | Perfil del librero con sesión iniciada | Requiere el perfil LIBRERO |
 | `/comunidad` | En construcción: sus tres opciones (Conversaciones, Reseñas Comunidad y Club de Lectura) aún no tienen diseño | Libre |
-| `/descubrir`, `/recomendaciones`, `/biblioteca` | Quedaron del primer sitemap; ningún menú las enlaza y se quitarán | Libre |
+| `/verificar-correo?token=<token>` | Destino del enlace del correo de verificación: valida el token y abre el resultado sobre el Inicio | Libre |
 | Cualquier otra | Página no encontrada | Libre |
 
 El carrito (panel lateral) y el inicio de sesión y registro (modal) están disponibles en todas las vistas.

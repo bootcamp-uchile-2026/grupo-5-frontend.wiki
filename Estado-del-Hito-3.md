@@ -6,7 +6,7 @@ Requisitos de la Aplicación Web según el documento "Entrega - Hito 3", con su 
 
 | Requisito | Estado | Dónde verlo |
 | --- | --- | --- |
-| Vistas Home, Catálogo, Ficha de producto, Carrito y Checkout | Listo. Home, Catálogo, Ficha y Checkout en alta fidelidad; el Carrito sigue el wireframe y está pendiente de pasar a alta | [Pantallas](Pantallas-disenadas-vs-implementadas) |
+| Vistas Home, Catálogo, Ficha de producto, Carrito y Checkout | Listo, en alta fidelidad | [Pantallas](Pantallas-disenadas-vs-implementadas) |
 | Componentes reutilizables a partir del UI Kit | Listo. Los colores, la tipografía, los radios y las sombras de `tokens.css` son los del UI Kit | [Arquitectura](Arquitectura-y-decisiones-tecnicas#ui-kit) |
 | Formularios con sus validaciones | Listo para los formularios diseñados. Falta "Dejar una reseña" y el pago con tarjeta | [Formularios](Formularios) |
 | Navegación entre vistas | Listo | [Arquitectura](Arquitectura-y-decisiones-tecnicas#rutas) |
@@ -16,7 +16,7 @@ Requisitos de la Aplicación Web según el documento "Entrega - Hito 3", con su 
 
 | Requisito | Estado | Dónde verlo |
 | --- | --- | --- |
-| Consumo de servicios HTTP/REST | Listo: 28 endpoints integrados | [Endpoints](Endpoints) |
+| Consumo de servicios HTTP/REST | Listo: 30 endpoints integrados | [Endpoints](Endpoints) |
 | DTO de request y response | Listo, en `src/tipos/` | [Endpoints](Endpoints#dto) |
 | Búsqueda y filtros conectados a Backend | Listo, con `GET /libros` | [Arquitectura](Arquitectura-y-decisiones-tecnicas#búsqueda-y-filtros) |
 | Principales funcionalidades de la API | Listo, salvo el pago con tarjeta (`POST /pagos`) | [Endpoints](Endpoints) |

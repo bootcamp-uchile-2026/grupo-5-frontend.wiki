@@ -18,10 +18,12 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 | Ficha de libro | 3516:27850 | Sí | Alta | API: libro, recomendaciones y reseñas de libreros, reseñas de lectores y relacionados |
 | Perfil del librero | 3516:27619 (Gregorio Samsa) | Sí, para todos los libreros | Alta | API: `GET /libreros/{slug}` |
 | Mi perfil de librero | Mismo diseño | Sí | Alta | API: `GET /libreros/yo` |
-| Carrito (panel lateral) | 3388:56304 | Sí, según el wireframe | Wireframe: pendiente de pasar a alta | API con sesión; local como invitado |
-| Iniciar sesión y crear cuenta (modal) | 3408:8870 | Sí, según el wireframe | Wireframe: pendiente de pasar a alta | API |
-| "¡Ya casi estás dentro!" | Wireframe | Sí | Wireframe | El correo de verificación aún no se envía |
-| Cuenta verificada | Wireframe | El componente está hecho, pero no se muestra | — | Falta integrar `POST /auth/verificar-email` |
+| Carrito (panel bajo el ícono del carro) | 3388:56304 | Sí | Alta | API con sesión; local como invitado |
+| Confirmación para eliminar un producto | 3416:25598 | Sí, en el carrito y el checkout | Alta | API: carrito y favoritos |
+| Iniciar sesión (modal) y su estado de error | 3408:8870, 3408:8940 | Sí | Alta | API |
+| Crear cuenta (modal) | Solo wireframe | Sí, con el estilo del inicio de sesión | Alta (estilo) | API |
+| "¡Ya casi estás dentro!" | 3263:40035 | Sí | Alta | API: `POST /auth/reenviar-verificacion` |
+| "¡Tu cuenta ya está lista!" y "No hemos podido verificar tu cuenta" | 3262:39965, 3263:39974 | Sí, en `/verificar-correo?token=` | Alta | API: `POST /auth/verificar-email` |
 | Checkout: iniciar sesión | 1651:17178 | Sí | Alta | API |
 | Checkout: sesión con dirección guardada | 3059:46245 | Sí | Alta | La API no entrega direcciones guardadas: hoy solo se ve con datos dummy |
 | Checkout: agregar una nueva dirección | 3493:17045 | Sí | Alta | API |
@@ -45,7 +47,7 @@ Estados que agregamos aunque no estaban diseñados: carga, error con "Reintentar
 | Checkout con inicio de sesión, con cuenta o como invitado | Implementado |
 | Despacho a domicilio o retiro en tienda | Implementado |
 | Código de descuento | Implementado |
-| Crear cuenta → "¡Ya casi estás dentro!" → Cuenta verificada | En parte: falta el correo de verificación |
+| Crear cuenta → "¡Ya casi estás dentro!" → enlace del correo → cuenta lista o enlace vencido | Implementado. Falta confirmar con Backend el enlace que trae el correo (`/verificar-correo?token=`) |
 | Favoritos desde tarjetas y ficha | Implementado, con sesión |
 | Descubrir libreros → Perfil del librero | Implementado |
 | Newsletter | Implementado |

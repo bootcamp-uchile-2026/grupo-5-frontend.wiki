@@ -6,7 +6,7 @@ La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las
 - Lo renueva si venció.
 - Traduce los errores de la API a mensajes claros.
 
-**Integramos 28 de los 101 endpoints de la API.** Los demás no tienen pantalla diseñada, son de administración o se descartaron por decisión técnica.
+**Integramos 30 de los 101 endpoints de la API.** Los demás no tienen pantalla diseñada, son de administración o se descartaron por decisión técnica.
 
 ## Integrados
 
@@ -27,6 +27,8 @@ La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las
 | `POST /auth/registro` | Crear cuenta |
 | `GET /auth/me` | Revisar la sesión al recargar |
 | `POST /auth/refresh` | Renovar el token vencido |
+| `POST /auth/verificar-email` | Verificar la cuenta desde el enlace del correo |
+| `POST /auth/reenviar-verificacion` | "Reenviar correo" en los mensajes de verificación |
 | `GET /carrito` | Carrito con sesión iniciada |
 | `POST /carrito/items` | Agregar al carrito y pasar el carrito de invitado a la cuenta |
 | `PATCH /carrito/items/{libroId}` | Cambiar cantidades |
@@ -48,7 +50,7 @@ La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las
 | `POST /pagos`, `POST /pagos/invitado`, `GET /pagos/pedido/{id}` | Falta el diseño del formulario de tarjeta. Por eso el pedido queda pendiente de pago (prioridad para la Entrega Final) |
 | `POST /libros/{id}/resenas`, `GET /resenas/mias` | "Dejar una reseña" no tiene diseño |
 | `GET /pedidos`, `GET /pedidos/{id}`, seguimiento y cancelación | "Mi cuenta" no tiene diseño |
-| `/auth/olvide-password`, `/auth/restablecer-password`, `/auth/verificar-email`, `/auth/reenviar-verificacion` | Sus pantallas no tienen diseño |
+| `/auth/olvide-password`, `/auth/restablecer-password` | "Olvidé mi contraseña" no tiene diseño |
 | `/auth/google`, `/auth/facebook` | Faltan las credenciales de Google y Facebook |
 | `GET /libros/filtros` | Decisión técnica: entrega opciones de todo el catálogo (ver [Arquitectura](Arquitectura-y-decisiones-tecnicas#búsqueda-y-filtros)) |
 | `/club-lectura` (13 endpoints) | Comunidad y club de lectura no tienen diseño |

@@ -7,7 +7,7 @@ La aplicación está hecha con React 19, TypeScript y Vite. Sigue el diseño de 
 ## Estado al Hito 3
 
 - **Vistas en alta fidelidad:** Home, Catálogo, Ficha de libro, Perfil del librero, Checkout (cinco variantes), pantalla de espera de la compra y Confirmación.
-- **Datos reales:** catálogo, búsqueda y filtros, carrito, sesión con JWT, favoritos, reseñas, libreros, newsletter, cupones, envío y pedidos vienen de la API (28 endpoints integrados).
+- **Datos reales:** catálogo, búsqueda y filtros, carrito, sesión con JWT, favoritos, reseñas, libreros, newsletter, cupones, envío y pedidos vienen de la API (30 endpoints integrados).
 - **Pendiente para la Entrega Final:** el pago con tarjeta, la sesión con cookies HttpOnly (depende de Backend), "Dejar una reseña", "Mi cuenta" y las secciones de Comunidad. El detalle está en [Funcionalidades y pendientes](Funcionalidades-y-pendientes).
 
 ## Páginas de esta wiki

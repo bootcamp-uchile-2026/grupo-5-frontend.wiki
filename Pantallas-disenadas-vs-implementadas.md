@@ -6,6 +6,7 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 
 - **Alta:** igual al diseño de alta fidelidad, medido a 1440 px y revisado en móvil (375 px).
 - **Wireframe:** sigue el wireframe del Hito 2; no hay revisión contra un diseño de alta.
+- **Video de UX:** no tiene frame en Figma; sigue el video del flujo que compartió UX.
 - **Sin diseño:** la pantalla existe como "en construcción" o con una solución nuestra, anotada para UX.
 
 ## Pantallas
@@ -29,23 +30,25 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 | Checkout: agregar una nueva dirección | 3493:17045 | Sí | Alta | API |
 | Checkout: compra como invitado | 3478:29140 | Sí | Alta | API |
 | Checkout: sesión sin dirección guardada | 3639:38538 | Sí | Alta | API |
+| Checkout: "¿Cómo quieres continuar?" (con tu cuenta o como invitado) y aviso "Ya puedes realizar tu compra" | Video del flujo de UX | Sí | Video de UX | API |
+| Checkout: retiro en tienda con "Información personal" | Video del flujo de UX | Sí | Video de UX | API |
 | Pantalla de espera de la compra | 3495:18208 | Sí | Alta | — |
 | Confirmación de compra | 1563:10247 | Sí | Alta | API: número de pedido y montos calculados por Backend |
-| Pago con tarjeta | Sin diseño | No | — | `POST /pagos` disponible |
+| Pago con tarjeta | Sin diseño: UX usa pasarelas externas (Webpay, Mercado Pago) | No | — | `POST /pagos` disponible, pide datos de tarjeta |
 | Dejar una reseña | Sin diseño | No | — | `POST /libros/{id}/resenas` disponible |
 | Mi cuenta | Sin diseño | En construcción | — | Pedidos, seguimiento y cancelación disponibles en la API |
 | Comunidad (Conversaciones, Reseñas Comunidad y Club de Lectura) | Sin diseño | En construcción | — | Club de lectura disponible en la API |
 | Pantallas angostas (responsive) | El diseño web es de escritorio; el diseño mobile corresponde a la app Mobile | Adaptación propia, revisada a 375 px | — | — |
 
-Estados que agregamos aunque no estaban diseñados: carga, error con "Reintentar", "Sin stock", "Acceso denegado", "Datos de quien retira" (invitado que retira en tienda) y los mensajes de error de cada campo.
+Estados que agregamos aunque no estaban diseñados: carga, error con "Reintentar", "Sin stock", "Acceso denegado" y los mensajes de error de cada campo.
 
 ## Flujos
 
 | Flujo | Estado |
 | --- | --- |
-| Inicio → Catálogo o búsqueda → Ficha → Carrito → Checkout → Espera → Confirmación | Implementado con la API. Falta el pago con tarjeta: el pedido queda pendiente de pago |
-| Checkout con inicio de sesión, con cuenta o como invitado | Implementado |
-| Despacho a domicilio o retiro en tienda | Implementado |
+| Inicio → Catálogo o búsqueda → Ficha → Carrito → Checkout → Espera → Confirmación | Implementado con la API. El pago no está integrado: el pedido queda pendiente de pago |
+| Checkout: elegir entre la cuenta o la compra como invitado (correo y "Enviar") | Implementado según el video de UX |
+| Despacho a domicilio o retiro en tienda (con información personal y RUT) | Implementado |
 | Código de descuento | Implementado |
 | Crear cuenta → "¡Ya casi estás dentro!" → enlace del correo → cuenta lista o enlace vencido | Implementado. Falta confirmar con Backend el enlace que trae el correo (`/verificar-correo?token=`) |
 | Favoritos desde tarjetas y ficha | Implementado, con sesión |

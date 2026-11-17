@@ -47,7 +47,7 @@ La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las
 
 | Endpoints | Motivo |
 | --- | --- |
-| `POST /pagos`, `POST /pagos/invitado`, `GET /pagos/pedido/{id}` | Falta el diseño del formulario de tarjeta. Por eso el pedido queda pendiente de pago (prioridad para la Entrega Final) |
+| `POST /pagos`, `POST /pagos/invitado`, `GET /pagos/pedido/{id}` | Piden los datos de la tarjeta y UX no diseña ese formulario, porque los pagos son externos (Webpay, Mercado Pago). Por eso el pedido queda pendiente de pago |
 | `POST /libros/{id}/resenas`, `GET /resenas/mias` | "Dejar una reseña" no tiene diseño |
 | `GET /pedidos`, `GET /pedidos/{id}`, seguimiento y cancelación | "Mi cuenta" no tiene diseño |
 | `/auth/olvide-password`, `/auth/restablecer-password` | "Olvidé mi contraseña" no tiene diseño |

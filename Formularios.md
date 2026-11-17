@@ -17,7 +17,7 @@
 | Cantidad (ficha y carrito) | Sí | Sí | Entre 1 y el stock disponible, con un máximo de 10 | `/carrito` |
 | Newsletter | Sí | Sí | Correo válido | `POST /newsletter/suscripciones` |
 | ¿No sabes qué leer? (perfil del librero) | Sí | Sí, sin envío | Máximo 500 caracteres | Backend no tiene este servicio |
-| Pago con tarjeta | No: UX usa pasarelas externas | No | — | `POST /pagos` (pide datos de tarjeta) |
+| Pago con tarjeta | No: el diseño usa pasarelas externas (Webpay, Mercado Pago) | No | — | `POST /pagos` (simulado) |
 | Dejar una reseña | No | No | — | `POST /libros/{id}/resenas`, pendiente de diseño |
 | Olvidé mi contraseña | No | No | — | `POST /auth/olvide-password`, pendiente de diseño |
 

@@ -34,7 +34,7 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 | Checkout: retiro en tienda con "Información personal" | Video del flujo de UX | Sí | Video de UX | API |
 | Pantalla de espera de la compra | 3495:18208 | Sí | Alta | — |
 | Confirmación de compra | 1563:10247 | Sí | Alta | API: número de pedido y montos calculados por Backend |
-| Pago con tarjeta | Sin diseño: UX usa pasarelas externas (Webpay, Mercado Pago) | No | — | `POST /pagos` disponible, pide datos de tarjeta |
+| Pago con pasarela (Webpay, Mercado Pago) | Como medios de pago en el checkout | Posible desarrollo, sin compromiso | — | Necesita endpoints nuevos en Backend |
 | Dejar una reseña | Sin diseño | No | — | `POST /libros/{id}/resenas` disponible |
 | Mi cuenta | Sin diseño | En construcción | — | Pedidos, seguimiento y cancelación disponibles en la API |
 | Comunidad (Conversaciones, Reseñas Comunidad y Club de Lectura) | Sin diseño | En construcción | — | Club de lectura disponible en la API |
@@ -46,7 +46,7 @@ Estados que agregamos aunque no estaban diseñados: carga, error con "Reintentar
 
 | Flujo | Estado |
 | --- | --- |
-| Inicio → Catálogo o búsqueda → Ficha → Carrito → Checkout → Espera → Confirmación | Implementado con la API. El pago no está integrado: el pedido queda pendiente de pago |
+| Inicio → Catálogo o búsqueda → Ficha → Carrito → Checkout → Espera → Confirmación | Implementado con la API. El pedido se crea pendiente de pago; la pasarela es un posible desarrollo |
 | Checkout: elegir entre la cuenta o la compra como invitado (correo y "Enviar") | Implementado según el video de UX |
 | Despacho a domicilio o retiro en tienda (con información personal y RUT) | Implementado |
 | Código de descuento | Implementado |

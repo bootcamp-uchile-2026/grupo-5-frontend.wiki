@@ -20,7 +20,6 @@
 
 | Pendiente | Depende de | Prioridad |
 | --- | --- | --- |
-| Pago del pedido. Hoy queda pendiente de pago aunque la confirmación dice "¡Compra confirmada!". UX usa pasarelas externas (Webpay, Mercado Pago) y no diseña un formulario de tarjeta, pero `POST /pagos` pide los datos de la tarjeta | Acordar con UX y Backend cómo se integra la pasarela | Media |
 | Sesión con cookies HttpOnly | Que la API entregue el token en una cookie (Backend) | Alta |
 | "Dejar una reseña" (#325) | Diseño (UX) | Media |
 | "Olvidé mi contraseña" | Diseño (UX) | Media |
@@ -29,9 +28,11 @@
 | Mi cuenta: historial, seguimiento y cancelación de pedidos | Diseño (UX) | Media |
 | Comunidad: Conversaciones, Reseñas Comunidad y Club de Lectura | Diseño (UX) | Baja |
 
+**Posible desarrollo, sin compromiso: pago con pasarela.** LeeConNos es un proyecto educativo, así que hoy el pedido se crea en la API en estado pendiente de pago. El diseño del checkout ya incluye Webpay y Mercado Pago, y ambas pasarelas tienen un ambiente de pruebas gratuito, sin cobros reales. Lo evaluaremos si la pauta de la Entrega Final lo pide; requiere endpoints nuevos en Backend, porque `POST /pagos` simula un pago con datos de tarjeta.
+
 ## Para UX/UI
 
-- **Diseños faltantes:** "Olvidé mi contraseña" y "Mi cuenta". "Dejar una reseña" queda fuera del Hito 3 por ser una acción posventa, y el pago con tarjeta no se diseña porque los pagos son externos.
+- **Diseños faltantes:** "Olvidé mi contraseña" y "Mi cuenta". "Dejar una reseña" queda fuera del Hito 3 por ser una acción posventa, y no hay formulario de tarjeta porque el diseño usa pasarelas externas.
 - **Por responder:** la fila "Ahorro" del carrito (el carrito no trae el precio anterior) y los colores fuera del UI Kit.
 - **Mensajes:**
   - La confirmación dice "¡Compra confirmada!" aunque el pedido queda pendiente de pago.

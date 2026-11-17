@@ -8,7 +8,7 @@ La aplicación está hecha con React 19, TypeScript y Vite. Sigue el diseño de 
 
 - **Vistas en alta fidelidad:** Home, Catálogo, Ficha de libro, Perfil del librero, Checkout (cinco variantes y la entrada con cuenta o invitado y retiro en tienda), pantalla de espera de la compra y Confirmación.
 - **Datos reales:** catálogo, búsqueda y filtros, carrito, sesión con JWT, favoritos, reseñas, libreros, newsletter, cupones, envío y pedidos vienen de la API (30 endpoints integrados).
-- **Pendiente para la Entrega Final:** el pago del pedido, la sesión con cookies HttpOnly (depende de Backend), "Dejar una reseña", "Mi cuenta" y las secciones de Comunidad. El detalle está en [Funcionalidades y pendientes](Funcionalidades-y-pendientes).
+- **Pendiente para la Entrega Final:** la sesión con cookies HttpOnly (depende de Backend), "Dejar una reseña", "Mi cuenta" y las secciones de Comunidad. Conectar Webpay o Mercado Pago en su ambiente de pruebas queda como posible desarrollo, sin compromiso. El detalle está en [Funcionalidades y pendientes](Funcionalidades-y-pendientes).
 
 ## Páginas de esta wiki
 

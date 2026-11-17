@@ -8,7 +8,7 @@ Requisitos de la Aplicación Web según el documento "Entrega - Hito 3", con su 
 | --- | --- | --- |
 | Vistas Home, Catálogo, Ficha de producto, Carrito y Checkout | Listo, en alta fidelidad | [Pantallas](Pantallas-disenadas-vs-implementadas) |
 | Componentes reutilizables a partir del UI Kit | Listo. Los colores, la tipografía, los radios y las sombras de `tokens.css` son los del UI Kit | [Arquitectura](Arquitectura-y-decisiones-tecnicas#ui-kit) |
-| Formularios con sus validaciones | Listo para los formularios diseñados, incluido el RUT con dígito verificador. "Dejar una reseña" y el pago con tarjeta no tienen diseño | [Formularios](Formularios) |
+| Formularios con sus validaciones | Listo para los formularios diseñados, incluido el RUT con dígito verificador. "Dejar una reseña" no tiene diseño, y el pago usa pasarelas externas, sin formulario propio | [Formularios](Formularios) |
 | Navegación entre vistas | Listo | [Arquitectura](Arquitectura-y-decisiones-tecnicas#rutas) |
 | Correspondencia con los flujos de UX/UI | Listo para el flujo de compra. Pendientes los flujos sin diseño | [Pantallas](Pantallas-disenadas-vs-implementadas#flujos) |
 
@@ -19,7 +19,7 @@ Requisitos de la Aplicación Web según el documento "Entrega - Hito 3", con su 
 | Consumo de servicios HTTP/REST | Listo: 30 endpoints integrados | [Endpoints](Endpoints) |
 | DTO de request y response | Listo, en `src/tipos/` | [Endpoints](Endpoints#dto) |
 | Búsqueda y filtros conectados a Backend | Listo, con `GET /libros` | [Arquitectura](Arquitectura-y-decisiones-tecnicas#búsqueda-y-filtros) |
-| Principales funcionalidades de la API | Listo, salvo el pago (`POST /pagos`), que pide datos de tarjeta sin diseño | [Endpoints](Endpoints) |
+| Principales funcionalidades de la API | Listo. El pago con pasarela queda como posible desarrollo, sin compromiso: el pedido se crea pendiente de pago | [Endpoints](Endpoints) |
 | Manejo de respuestas y errores | Listo: los errores de la API se muestran como mensajes claros | [Arquitectura](Arquitectura-y-decisiones-tecnicas#errores) |
 
 ## Autenticación, autorización y estado

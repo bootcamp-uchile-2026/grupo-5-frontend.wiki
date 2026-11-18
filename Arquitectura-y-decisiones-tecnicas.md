@@ -60,7 +60,9 @@ El carrito (panel lateral) y el inicio de sesión y registro (modal) están disp
 - **Renovación automática:** el token dura 2 horas y el refreshToken, 7 días. Si una llamada privada responde 401, se pide un token nuevo con `POST /auth/refresh` y se repite la llamada sin que el usuario lo note.
   - Si varias llamadas fallan a la vez, se renueva una sola vez.
   - Solo si la renovación también falla, se cierra la sesión y se abre el modal para volver a entrar.
-- **Dónde se guarda:** la sesión está en un store de Zustand persistido en `localStorage`. **No cumple todavía con las cookies HttpOnly que pide el Hito:** la API entrega los tokens en la respuesta y recibe el refreshToken en el cuerpo. Ver [Pendientes para Backend](Funcionalidades-y-pendientes#para-backend).
+- **Cerrar sesión:** `POST /auth/logout` invalida el refreshToken en la API. La sesión del navegador se cierra aunque la API no responda.
+- **Cookies HttpOnly:** todas las llamadas van con `credentials: 'include'`, así que el navegador envía y recibe la cookie de sesión de la API (`lcn_refresh`). La cookie empieza a funcionar cuando la API use HTTPS; mientras tanto se mantiene el token en el header (`Authorization: Bearer`), como pidió Backend.
+- **Dónde se guarda:** la sesión está en un store de Zustand persistido en `localStorage`. Cuando las cookies funcionen, el refreshToken dejará de guardarse ahí.
 
 ## Rutas protegidas
 
@@ -87,16 +89,16 @@ El Catálogo envía la búsqueda y los filtros a `GET /libros`, que filtra, orde
 | Filtro | Parámetro de la API |
 | --- | --- |
 | Búsqueda | `q` (título, autor o ISBN, mínimo 2 caracteres) |
-| Género y subgénero | `genero`, `subgenero` |
+| Género | `genero` |
+| Subgéneros (varios) | `subgeneros`, repitiendo el parámetro |
 | Autores (varios) | `autores`, repitiendo el parámetro |
-| Editorial | `editorial` |
+| Editoriales (varias) | `editoriales`, repitiendo el parámetro |
 | Ofertas, formato y stock | `enOferta`, `formato`, `enStock` |
 | Precio | `precioMin`, `precioMax` |
 | Orden | `orden` |
 
 Decisiones:
 
-- **Varias editoriales o subgéneros:** la API acepta uno de cada uno. Si se marcan varios, pedimos los libros que cumplen el resto de los filtros y terminamos de filtrar en la aplicación.
 - **No usamos `GET /libros/filtros`:** entrega las opciones de todo el catálogo y mostraría valores sin resultados. Las opciones del panel se calculan con los libros de la búsqueda y el género actuales.
 
 ## Errores

@@ -16,16 +16,18 @@
 | Filtros y orden del Catálogo | Sí | Sí | Precio mínimo menor o igual al máximo | `GET /libros` |
 | Cantidad (ficha y carrito) | Sí | Sí | Entre 1 y el stock disponible, con un máximo de 10 | `/carrito` |
 | Newsletter | Sí | Sí | Correo válido | `POST /newsletter/suscripciones` |
-| ¿No sabes qué leer? (perfil del librero) | Sí | Sí, sin envío | Máximo 500 caracteres | Backend no tiene este servicio |
+| ¿No sabes qué leer? (perfil del librero) | Sí | Sí. El lápiz del campo envía la pregunta, porque el diseño no tiene botón | Entre 10 y 1000 caracteres. Usa el nombre y el correo de la sesión; sin sesión abre el inicio de sesión, como dice la nota del diseño | `POST /libreros/{id}/preguntas` |
 | Pago con tarjeta | No: el diseño usa pasarelas externas (Webpay, Mercado Pago) | No | — | `POST /pagos` (simulado) |
 | Dejar una reseña | No | No | — | `POST /libros/{id}/resenas`, pendiente de diseño |
 | Olvidé mi contraseña | No | No | — | `POST /auth/olvide-password`, pendiente de diseño |
 
-## Campos del diseño que la API no recibe
+## Campos de la dirección
 
-UX mantiene en el diseño el segundo apellido, el RUT, el código postal y la ciudad, porque son un patrón que el comprador espera ver en cualquier tienda. Por eso están en el formulario y se validan, aunque `POST /pedidos` solo recibe el nombre de quien recibe, la calle, la comuna, la región y el teléfono.
+Desde la API v0.4.0, el pedido recibe todos los campos del diseño del checkout.
 
-- **Se piden y se validan, pero no se envían:** segundo apellido, RUT, código postal y ciudad. Quedan anotados para Backend.
-- **El RUT** se revisa con el dígito verificador (módulo 11), con o sin puntos y guion: `rutValido` en `src/utils/validacion.ts`.
-- **No agregamos la casilla "Guardar mis datos para próximos envíos":** no tiene endpoint y no es parte de lo que pide el Hito 3.
+- **Segundo apellido:** va dentro de `nombreReceptor`, junto al nombre y el primer apellido, como indicó Backend.
+- **RUT, ciudad y código postal:** van en `direccion.rut`, `direccion.ciudad` y `direccion.codigoPostal`, con sesión y como invitado. El RUT se revisa con el dígito verificador (módulo 11) antes de enviar: `rutValido` en `src/utils/validacion.ts`.
+- **"Guardar mis datos para próximos envíos":** casilla bajo el formulario de dirección nueva (Figma, node 3493:17610). Solo aparece con sesión y envía `guardarDireccion: true`.
+- **"Usar mi dirección guardada":** las direcciones vienen de `GET /direcciones` y el pedido envía `direccionId` en vez de la dirección.
+- **Retiro en tienda:** el RUT de quien retira se pide y se valida, pero no se envía, porque el pedido con retiro no lleva dirección.
 - **No agregamos el campo E-mail del formulario de envío:** el correo ya se pide en la opción de invitado o viene de la cuenta.

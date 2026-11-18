@@ -26,8 +26,8 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 | "¡Ya casi estás dentro!" | 3263:40035 | Sí | Alta | API: `POST /auth/reenviar-verificacion` |
 | "¡Tu cuenta ya está lista!" y "No hemos podido verificar tu cuenta" | 3262:39965, 3263:39974 | Sí, en `/verificar-correo?token=` | Alta | API: `POST /auth/verificar-email` |
 | Checkout: iniciar sesión | 1651:17178 | Sí | Alta | API |
-| Checkout: sesión con dirección guardada | 3059:46245 | Sí | Alta | La API no entrega direcciones guardadas: hoy solo se ve con datos dummy |
-| Checkout: agregar una nueva dirección | 3493:17045 | Sí | Alta | API |
+| Checkout: sesión con dirección guardada | 3059:46245 | Sí | Alta | API: `GET /direcciones` y `direccionId` |
+| Checkout: agregar una nueva dirección | 3493:17045 | Sí, con "Guardar mis datos" | Alta | API: `guardarDireccion` |
 | Checkout: compra como invitado | 3478:29140 | Sí | Alta | API |
 | Checkout: sesión sin dirección guardada | 3639:38538 | Sí | Alta | API |
 | Checkout: "¿Cómo quieres continuar?" (con tu cuenta o como invitado) y aviso "Ya puedes realizar tu compra" | Video del flujo de UX | Sí | Video de UX | API |

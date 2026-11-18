@@ -14,13 +14,14 @@
 | Favoritos guardados en la cuenta | HU-014 |
 | Carrito, inicio de sesión, verificación del correo y confirmación para eliminar en alta fidelidad; sin las rutas del primer sitemap | #365 |
 | Entrada del checkout con cuenta o invitado, retiro en tienda con información personal, segundo apellido, RUT validado, ciudad y código postal; contador del carrito como insignia | #367 |
+| API v0.4.0: cookies de sesión (`credentials`) y cierre de sesión, RUT, ciudad y código postal en el pedido, "Guardar mis datos", direcciones guardadas, "¿No sabes qué leer?" y filtros con varias editoriales y subgéneros | #370 |
 | Repositorio ordenado: sin el sitio HTML del Hito 1 (queda en el tag hito-1), sin archivos generados y sin código sin uso | Orden-repo |
 
 ## Pendientes para la Entrega Final
 
 | Pendiente | Depende de | Prioridad |
 | --- | --- | --- |
-| Sesión con cookies HttpOnly | Que la API entregue el token en una cookie (Backend) | Alta |
+| Sesión con cookies HttpOnly: el Frontend ya las envía; funcionan cuando la API use HTTPS. Después, dejar de guardar el refreshToken en el navegador | HTTPS en la API (Backend) | Alta |
 | "Dejar una reseña" (#325) | Diseño (UX) | Media |
 | "Olvidé mi contraseña" | Diseño (UX) | Media |
 | Probar la verificación del correo con un correo real | Que Backend envíe el enlace a `/verificar-correo?token=` | Media |
@@ -47,16 +48,10 @@
 
 ## Para Backend
 
-- **Cookies HttpOnly:** hoy la sesión se guarda en el navegador (`localStorage`), incluido el refreshToken. Para cumplir con las cookies que pide el Hito, la API tiene que:
-  - Entregar el token en una cookie HttpOnly.
-  - Leer el refreshToken desde esa cookie.
-  - Aceptar credenciales en CORS.
+- **Cookies HttpOnly:** la API ya entrega la cookie y acepta credenciales en CORS, y el Frontend las envía. Falta que la API use HTTPS para que el navegador guarde la cookie.
 - **Datos que faltan en la API:**
   - Fotos de libreros (`fotoUrl` llega vacío) y de autores.
   - Ubicación del lector en las reseñas.
-  - Direcciones guardadas de la cuenta.
   - Un id común entre la reseña y el perfil del librero.
   - Datos de prueba más completos (descripciones y reseñas más largas).
-- **Campos del checkout que la API no recibe:** segundo apellido, RUT, código postal y ciudad. UX los mantiene por ser un patrón de diseño, así que el formulario los pide y los valida, pero no se envían en el pedido. "Guardar mis datos para próximos envíos" no está implementado porque no tiene endpoint.
-- **Filtros:** `GET /libros` acepta una sola editorial y un solo subgénero. Si aceptara varios, como `autores`, todo el filtrado quedaría en Backend.
 - **Stock compartido:** cada pedido descuenta stock real de la base compartida. Conviene reiniciarla antes de la revisión del Hito.

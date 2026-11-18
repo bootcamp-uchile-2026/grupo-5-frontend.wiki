@@ -2,17 +2,17 @@
 
 La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las llamadas pasan por `src/servicios/api.ts`, que:
 
-- Agrega el token cuando hay sesión.
+- Agrega el token cuando hay sesión y envía las cookies de la API (`credentials: 'include'`).
 - Lo renueva si venció.
 - Traduce los errores de la API a mensajes claros.
 
-**Integramos 30 de los 101 endpoints de la API.** Los demás no tienen pantalla diseñada, son de administración o se descartaron por decisión técnica.
+**Integramos 33 de los 116 endpoints de la API (v0.4.0).** Los demás no tienen pantalla diseñada, son de administración o se descartaron por decisión técnica.
 
 ## Integrados
 
 | Endpoint | Dónde se usa |
 | --- | --- |
-| `GET /libros` | Catálogo, búsqueda, filtros y carruseles del Home |
+| `GET /libros` | Catálogo, búsqueda, filtros (varias editoriales y subgéneros a la vez) y carruseles del Home |
 | `GET /libros/{id}` | Ficha de libro |
 | `GET /libros/generos` | Filtro "Género" del Catálogo |
 | `GET /libros/categorias` | Menú Catálogo del header |
@@ -22,11 +22,13 @@ La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las
 | `GET /libreros` | Menú Descubre y cruce de reseñas con perfiles |
 | `GET /libreros/{id}` | Perfil público del librero |
 | `GET /libreros/yo` | Mi perfil de librero |
+| `POST /libreros/{id}/preguntas` | "¿No sabes qué leer?" del perfil del librero |
 | `GET /recomendaciones/destacadas` | "Recomendados de nuestros libreros" del Home |
 | `POST /auth/login` | Modal de sesión y checkout |
 | `POST /auth/registro` | Crear cuenta |
 | `GET /auth/me` | Revisar la sesión al recargar |
 | `POST /auth/refresh` | Renovar el token vencido |
+| `POST /auth/logout` | Cerrar sesión |
 | `POST /auth/verificar-email` | Verificar la cuenta desde el enlace del correo |
 | `POST /auth/reenviar-verificacion` | "Reenviar correo" en los mensajes de verificación |
 | `GET /carrito` | Carrito con sesión iniciada |
@@ -40,7 +42,8 @@ La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las
 | `POST /newsletter/suscripciones` | Newsletter del Home |
 | `POST /cupones/validar` | Código de descuento del checkout |
 | `POST /envios/cotizar` | Costo y días de envío del checkout |
-| `POST /pedidos` | Crear el pedido con sesión iniciada |
+| `GET /direcciones` | "Usar mi dirección guardada" del checkout |
+| `POST /pedidos` | Crear el pedido con sesión iniciada, con una dirección guardada (`direccionId`) o guardando la nueva (`guardarDireccion`) |
 | `POST /pedidos/invitado` | Crear el pedido como invitado |
 
 ## No integrados
@@ -57,6 +60,9 @@ La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las
 | `GET /recomendaciones/para-mi` | El diseño del Home muestra recomendaciones de libreros, no personalizadas |
 | `/libreros/{id}/seccion-curada`, `POST /libreros`, `PATCH /libreros/{id}`, seguir, recomendaciones y colecciones del librero | Administración del perfil del librero, sin diseño |
 | `POST /newsletter/baja` | Sin pantalla para darse de baja |
+| `POST /direcciones`, `PATCH /direcciones/{id}`, `DELETE /direcciones/{id}`, `POST /direcciones/{id}/predeterminada` | Administrar direcciones es parte de "Mi cuenta", que no tiene diseño. Las nuevas se guardan desde el checkout |
+| `GET /libreros/{id}/preguntas`, `POST /libreros/{id}/preguntas/{preguntaId}/respuesta` | Responder preguntas es del panel del librero, sin diseño |
+| `/imagenes` (3 endpoints), `GET /libros/{id}/imagenes`, `POST /libros/{id}/portada` | Administración de imágenes, sin diseño |
 | `POST /libros`, `PATCH /libros/{id}`, `DELETE /libros/{id}`, `POST /libros/importar-isbn` | Administración del catálogo, sin diseño |
 | `/usuarios` (6 endpoints), `/cupones` (administración), `/admin/reiniciar-stock` | Administración y rutas antiguas del Hito 1 |
 | `GET /health` | Solo para comprobar la conexión durante el desarrollo |

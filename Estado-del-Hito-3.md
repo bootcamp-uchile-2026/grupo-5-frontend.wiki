@@ -16,7 +16,7 @@ Requisitos de la Aplicación Web según el documento "Entrega - Hito 3", con su 
 
 | Requisito | Estado | Dónde verlo |
 | --- | --- | --- |
-| Consumo de servicios HTTP/REST | Listo: 30 endpoints integrados | [Endpoints](Endpoints) |
+| Consumo de servicios HTTP/REST | Listo: 33 endpoints integrados | [Endpoints](Endpoints) |
 | DTO de request y response | Listo, en `src/tipos/` | [Endpoints](Endpoints#dto) |
 | Búsqueda y filtros conectados a Backend | Listo, con `GET /libros` | [Arquitectura](Arquitectura-y-decisiones-tecnicas#búsqueda-y-filtros) |
 | Principales funcionalidades de la API | Listo. El pago con pasarela queda como posible desarrollo, sin compromiso: el pedido se crea pendiente de pago | [Endpoints](Endpoints) |
@@ -28,7 +28,7 @@ Requisitos de la Aplicación Web según el documento "Entrega - Hito 3", con su 
 | --- | --- | --- |
 | Autenticación con los servicios de Backend | Listo: inicio de sesión y registro | [Arquitectura](Arquitectura-y-decisiones-tecnicas#sesión) |
 | JWT | Listo, con renovación automática del token | [Arquitectura](Arquitectura-y-decisiones-tecnicas#sesión) |
-| Sesión con cookies HttpOnly | **Pendiente de Backend.** La API entrega el token en la respuesta y no en una cookie | [Pendientes](Funcionalidades-y-pendientes#para-backend) |
+| Sesión con cookies HttpOnly | **En curso.** El Frontend envía las cookies (`credentials: 'include'`) y cierra sesión con `POST /auth/logout`; la cookie funciona cuando la API use HTTPS. Mientras tanto se usa el header Bearer | [Pendientes](Funcionalidades-y-pendientes#para-backend) |
 | Vistas protegidas según el perfil | Listo: "Mi cuenta" pide sesión y "Mi perfil de librero" pide el perfil LIBRERO | [Arquitectura](Arquitectura-y-decisiones-tecnicas#rutas-protegidas) |
 | Carrito global con Zustand | Listo | [Arquitectura](Arquitectura-y-decisiones-tecnicas#carrito) |
 | Carrito actualizable desde varias vistas | Listo: tarjetas, ficha, panel lateral y checkout | [Arquitectura](Arquitectura-y-decisiones-tecnicas#carrito) |

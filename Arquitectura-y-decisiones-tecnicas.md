@@ -117,7 +117,7 @@ Decisiones:
 - **Perfil del librero como plantilla:** UX diseñó el perfil de Gregorio Samsa en alta, como caso representativo. Hay una sola vista que se llena con los datos de `GET /libreros/{slug}`, así que todos los libreros comparten el diseño.
   - Las fotos que faltan se reemplazan por iniciales o por una franja oscura.
 - **Estrellas de los libreros en la ficha:** se combinan las recomendaciones (`/recomendaciones-libreros`) con las reseñas de tipo LIBRERO. La API no entrega un id común entre ambas, así que se cruzan por el nombre de pila.
-- **Campos que la API no recibe:** no se agregan al formulario aunque estén en el diseño. Ver [Formularios](Formularios).
+- **Campos del diseño en el checkout:** están todos, porque UX los mantiene como patrón de diseño, y desde la API v0.4.0 se envían en el pedido. Ver [Formularios](Formularios).
 
 ## UI Kit
 

@@ -12,8 +12,9 @@ El paso a paso completo, con las cuentas y los cupones de prueba, está en el [R
 Todos los comandos se ejecutan dentro de la carpeta `react-app`.
 
 1. `pnpm install`
-2. Copiar `.env.example` como `.env`.
-3. `pnpm run dev` y abrir <http://localhost:5173>.
+2. `pnpm run dev` y abrir <http://localhost:5173>.
+
+No hace falta configurar nada: la URL de la API viene en `react-app/.env.development`, que está en el repositorio.
 
 ## Variables de entorno
 
@@ -21,7 +22,21 @@ Todos los comandos se ejecutan dentro de la carpeta `react-app`.
 | --- | --- | --- |
 | `VITE_API_URL` | URL base de la API, sin "/" al final | `http://3.131.220.134:3000` |
 
-Si `VITE_API_URL` queda vacía, la aplicación funciona completa con datos de prueba locales (modo dummy). Sirve para trabajar cuando la API no está disponible y para probar sin crear datos en la base compartida. Vite lee el `.env` solo al arrancar.
+| Archivo | Se sube | Para qué sirve |
+| --- | --- | --- |
+| `react-app/.env.development` | Sí | URL de la API para `pnpm dev` |
+| `react-app/.env.production` | Sí | URL de la API para `pnpm build` y `pnpm preview` |
+| `react-app/.env.development.local` | No | Cambiar la URL solo en tu equipo; tiene prioridad sobre `.env.development` |
+| `react-app/.env.example` | Sí | Variables documentadas y ejemplo del modo dummy |
+
+- **La URL va en el repositorio** porque es pública (Swagger está abierto). Así, quien clona el proyecto ve los datos reales sin configurar nada.
+- **Modo dummy:** con `VITE_API_URL=` vacía en `.env.development.local`, la aplicación funciona completa con datos de prueba locales. Sirve cuando la API no está disponible y para probar sin crear datos en la base compartida. Ese archivo se crea desde VS Code: con PowerShell (`Set-Content`) puede quedar con BOM y Vite no lee la variable.
+- **Un `.env` anterior:** `.env.development` tiene prioridad sobre él. Para mantener otro valor, se pasa a `.env.development.local`.
+- Vite lee estos archivos solo al arrancar.
+
+## Backend
+
+La web no incluye el código de Backend: consume la API desplegada. Su código está en el repositorio [grupo-5-backend](https://github.com/bootcamp-uchile-2026/grupo-5-backend) y su documentación, en [Swagger](http://3.131.220.134:3000/docs). No hace falta clonarlo para usar la web.
 
 ## Comandos
 

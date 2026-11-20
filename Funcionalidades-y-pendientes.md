@@ -15,16 +15,16 @@
 | Carrito, inicio de sesión, verificación del correo y confirmación para eliminar en alta fidelidad; sin las rutas del primer sitemap | #365 |
 | Entrada del checkout con cuenta o invitado, retiro en tienda con información personal, segundo apellido, RUT validado, ciudad y código postal; contador del carrito como insignia | #367 |
 | API v0.4.0: cookies de sesión (`credentials`) y cierre de sesión, RUT, ciudad y código postal en el pedido, "Guardar mis datos", direcciones guardadas, "¿No sabes qué leer?" y filtros con varias editoriales y subgéneros | #370 |
+| Sesión con cookies HttpOnly a través del proxy de Vite; el navegador ya no guarda tokens | #374 |
 | Repositorio ordenado: sin el sitio HTML del Hito 1 (queda en el tag hito-1), sin archivos generados y sin código sin uso | Orden-repo |
 
 ## Pendientes para la Entrega Final
 
 | Pendiente | Depende de | Prioridad |
 | --- | --- | --- |
-| Sesión con cookies HttpOnly: el Frontend ya las envía; funcionan cuando la API use HTTPS. Después, dejar de guardar el refreshToken en el navegador | HTTPS en la API (Backend) | Alta |
 | "Dejar una reseña" (#325) | Diseño (UX) | Media |
 | "Olvidé mi contraseña" | Diseño (UX) | Media |
-| Probar la verificación del correo con un correo real | Que Backend envíe el enlace a `/verificar-correo?token=` | Media |
+| Páginas de destino de los correos de compra como invitado (`/pedido-invitado`) y de baja del newsletter (`/newsletter/baja`) | Diseño (UX) | Baja |
 | Acceso con Google y Facebook | Credenciales de Google y Facebook | Baja |
 | Mi cuenta: historial, seguimiento y cancelación de pedidos | Diseño (UX) | Media |
 | Comunidad: Conversaciones, Reseñas Comunidad y Club de Lectura | Diseño (UX) | Baja |
@@ -48,7 +48,8 @@
 
 ## Para Backend
 
-- **Cookies HttpOnly:** la API ya entrega la cookie y acepta credenciales en CORS, y el Frontend las envía. Falta que la API use HTTPS para que el navegador guarde la cookie.
+- **Enlaces de los correos:** desde la API v0.4.3, el de verificación lleva a `/verificar-correo?token=` y los de preguntas al librero, a `/perfil-librero?librero={slug}`; las dos páginas existen en la web. Los de compra como invitado y baja del newsletter esperan diseño (ver pendientes).
+- **Cookies HttpOnly:** funcionan a través del proxy de Vite, sin cambios en la API. Si Backend fija `CORS_ORIGIN`, debe incluir `http://localhost:5173`: la API revisa el origen en las peticiones con cookie que modifican datos.
 - **Datos que faltan en la API:**
   - Fotos de libreros (`fotoUrl` llega vacío) y de autores.
   - Ubicación del lector en las reseñas.

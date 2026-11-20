@@ -4,7 +4,9 @@
 
 ```
 react-app/
-├─ .env.example          URL de la API (VITE_API_URL)
+├─ .env.development      VITE_API_URL=/api y la URL de la API para el proxy
+├─ .env.example          Variables documentadas y ejemplo del modo dummy
+├─ vite.config.ts        Proxy /api hacia la API
 └─ src/
    ├─ App.tsx            Rutas, barra de navegación, carrito y modal de sesión
    ├─ paginas/           Una vista por ruta
@@ -27,7 +29,7 @@ react-app/
 | Servicio | Temas |
 | --- | --- |
 | `catalogoServicio.ts` | Libros, géneros, categorías, ficha y relacionados |
-| `authServicio.ts` | Inicio de sesión, registro, sesión y renovación del token |
+| `authServicio.ts` | Inicio de sesión, registro, sesión y su renovación |
 | `carritoServicio.ts` | Carrito local (invitado) o de la cuenta |
 | `checkoutServicio.ts` | Cupones, cotización de envío y pedidos |
 | `libreroServicio.ts` | Perfiles de libreros, recomendaciones destacadas y recomendaciones de la ficha |
@@ -55,14 +57,14 @@ El carrito (panel lateral) y el inicio de sesión y registro (modal) están disp
 
 ## Sesión
 
-- **JWT:** el inicio de sesión y el registro usan `POST /auth/login` y `POST /auth/registro`. El token se envía en cada llamada privada.
+- **JWT en cookies HttpOnly:** el inicio de sesión y el registro usan `POST /auth/login` y `POST /auth/registro`. La API deja el token en la cookie `lcn_access` y el refreshToken en `lcn_refresh`, las dos HttpOnly: el navegador las envía solo y el JavaScript no puede leerlas, así que un XSS no puede robarlas. La web no usa el header `Authorization`.
 - **Revisión al recargar:** se comprueba con `GET /auth/me` que la sesión siga vigente.
-- **Renovación automática:** el token dura 2 horas y el refreshToken, 7 días. Si una llamada privada responde 401, se pide un token nuevo con `POST /auth/refresh` y se repite la llamada sin que el usuario lo note.
+- **Renovación automática:** el token dura 2 horas y el refreshToken, 7 días. Si una llamada privada responde 401, se llama a `POST /auth/refresh` sin body (la API usa la cookie `lcn_refresh` y deja cookies nuevas) y se repite la llamada sin que el usuario lo note.
   - Si varias llamadas fallan a la vez, se renueva una sola vez.
   - Solo si la renovación también falla, se cierra la sesión y se abre el modal para volver a entrar.
-- **Cerrar sesión:** `POST /auth/logout` invalida el refreshToken en la API. La sesión del navegador se cierra aunque la API no responda.
-- **Cookies HttpOnly:** todas las llamadas van con `credentials: 'include'`, así que el navegador envía y recibe la cookie de sesión de la API (`lcn_refresh`). La cookie empieza a funcionar cuando la API use HTTPS; mientras tanto se mantiene el token en el header (`Authorization: Bearer`), como pidió Backend.
-- **Dónde se guarda:** la sesión está en un store de Zustand persistido en `localStorage`. Cuando las cookies funcionen, el refreshToken dejará de guardarse ahí.
+- **Cerrar sesión:** `POST /auth/logout`, sin body, invalida el refreshToken de la cookie y borra las cookies. La sesión del navegador se cierra aunque la API no responda.
+- **Dónde se guarda:** los tokens solo están en las cookies. El store de Zustand persistido en `localStorage` guarda solo los datos que muestra la interfaz (nombre, correo y perfil). Al pasar a cookies, el store borra los tokens que había guardado la versión anterior.
+- **Decisión técnica, proxy de Vite:** la web corre en `localhost:5173` y la API en `3.131.220.134:3000`. Para el navegador son sitios distintos y, con cookies `SameSite=Lax` sobre HTTP, no las envía a la API. La otra salida era `SameSite=None`, que exige HTTPS en la API. Por eso la app llama a `/api/...` en su propio origen y Vite reenvía la llamada a la API (`vite.config.ts`); así la API queda en el mismo sitio y las cookies funcionan sin cambios en Backend. El proxy reescribe la ruta de `lcn_refresh` (`/auth` → `/api/auth`) para que llegue a `/api/auth/refresh` y `/api/auth/logout`. Funciona con `pnpm dev` y `pnpm preview`; si la web se publica en un servidor, este debe hacer el mismo reenvío o la API debe usar HTTPS. Mobile no cambia: sigue con el header Bearer.
 
 ## Rutas protegidas
 

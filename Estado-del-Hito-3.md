@@ -28,7 +28,7 @@ Requisitos de la Aplicación Web según el documento "Entrega - Hito 3", con su 
 | --- | --- | --- |
 | Autenticación con los servicios de Backend | Listo: inicio de sesión y registro | [Arquitectura](Arquitectura-y-decisiones-tecnicas#sesión) |
 | JWT | Listo, con renovación automática del token | [Arquitectura](Arquitectura-y-decisiones-tecnicas#sesión) |
-| Sesión con cookies HttpOnly | **En curso.** El Frontend envía las cookies (`credentials: 'include'`) y cierra sesión con `POST /auth/logout`; la cookie funciona cuando la API use HTTPS. Mientras tanto se usa el header Bearer | [Pendientes](Funcionalidades-y-pendientes#para-backend) |
+| Sesión con cookies HttpOnly | Listo: los tokens viajan en las cookies `lcn_access` y `lcn_refresh` de la API, a través del proxy de Vite; el navegador no los guarda | [Arquitectura](Arquitectura-y-decisiones-tecnicas#sesión) |
 | Vistas protegidas según el perfil | Listo: "Mi cuenta" pide sesión y "Mi perfil de librero" pide el perfil LIBRERO | [Arquitectura](Arquitectura-y-decisiones-tecnicas#rutas-protegidas) |
 | Carrito global con Zustand | Listo | [Arquitectura](Arquitectura-y-decisiones-tecnicas#carrito) |
 | Carrito actualizable desde varias vistas | Listo: tarjetas, ficha, panel lateral y checkout | [Arquitectura](Arquitectura-y-decisiones-tecnicas#carrito) |

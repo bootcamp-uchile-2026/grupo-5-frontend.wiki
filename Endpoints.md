@@ -2,11 +2,12 @@
 
 La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las llamadas pasan por `src/servicios/api.ts`, que:
 
-- Agrega el token cuando hay sesión y envía las cookies de la API (`credentials: 'include'`).
-- Lo renueva si venció.
+- Llama a `/api/...`, que el proxy de Vite reenvía a la API.
+- Envía las cookies HttpOnly de la sesión (`credentials: 'include'`).
+- Renueva la sesión si venció.
 - Traduce los errores de la API a mensajes claros.
 
-**Integramos 33 de los 116 endpoints de la API (v0.4.0).** Los demás no tienen pantalla diseñada, son de administración o se descartaron por decisión técnica.
+**Integramos 33 de los 116 endpoints de la API (v0.4.3).** Los demás no tienen pantalla diseñada, son de administración o se descartaron por decisión técnica.
 
 ## Integrados
 
@@ -27,7 +28,7 @@ La documentación de la API está en <http://3.131.220.134:3000/docs>. Todas las
 | `POST /auth/login` | Modal de sesión y checkout |
 | `POST /auth/registro` | Crear cuenta |
 | `GET /auth/me` | Revisar la sesión al recargar |
-| `POST /auth/refresh` | Renovar el token vencido |
+| `POST /auth/refresh` | Renovar la sesión vencida (con la cookie `lcn_refresh`) |
 | `POST /auth/logout` | Cerrar sesión |
 | `POST /auth/verificar-email` | Verificar la cuenta desde el enlace del correo |
 | `POST /auth/reenviar-verificacion` | "Reenviar correo" en los mensajes de verificación |

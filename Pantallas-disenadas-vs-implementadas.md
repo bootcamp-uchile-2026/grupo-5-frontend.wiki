@@ -39,7 +39,7 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 | Comunidad (Conversaciones, Reseñas Comunidad y Club de Lectura) | Sin diseño | En construcción | — | Club de lectura disponible en la API |
 | Pantallas angostas (responsive) | El diseño web es de escritorio; el diseño mobile corresponde a la app Mobile | Adaptación propia, revisada a 375 px | — | — |
 
-Estados que agregamos aunque no estaban diseñados: carga, error con "Reintentar", "Sin stock", "Acceso denegado" y los mensajes de error de cada campo.
+Estados que agregamos aunque no estaban diseñados: carga de datos, error con "Reintentar" y "Acceso denegado". "Sin stock" y los errores de cada campo sí están en los componentes del UI Kit.
 
 ## Flujos
 

@@ -44,7 +44,7 @@
   - `#fcfcfc` (tarjetas del perfil) → `neutral-50`.
   - `#808080` (fecha de las reseñas) → `neutral-500`.
 - **Textos con errores de tipeo en el diseño:** van bien escritos en la app, por ejemplo "comezará", "Chille", "terminos", "Debito", "envio" y "¿No sabes que leer?".
-- **Variante 3639:38538 del checkout:** la aplicamos a la sesión iniciada sin dirección guardada. Cómo llega el invitado a comprar lo define el video del flujo de UX: escribe su correo en "Comprar como invitado" y pulsa "Enviar" (#367).
+- **Variante 3639:38538 del checkout:** la aplicamos a la sesión iniciada sin dirección guardada. Cómo llega el invitado a comprar lo define el diseño de UX: escribe su correo en "Comprar como invitado" y pulsa "Enviar" (#367).
 
 ## Para Backend
 

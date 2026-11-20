@@ -6,7 +6,6 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 
 - **Alta:** igual al diseño de alta fidelidad, medido a 1440 px y revisado en móvil (375 px).
 - **Wireframe:** sigue el wireframe del Hito 2; no hay revisión contra un diseño de alta.
-- **Video de UX:** no tiene frame en Figma; sigue el video del flujo que compartió UX.
 - **Sin diseño:** la pantalla existe como "en construcción" o con una solución nuestra, anotada para UX.
 
 ## Pantallas
@@ -30,8 +29,8 @@ Diseño de referencia: [Figma, Versión 2](https://www.figma.com/design/JzdqSyqX
 | Checkout: agregar una nueva dirección | 3493:17045 | Sí, con "Guardar mis datos" | Alta | API: `guardarDireccion` |
 | Checkout: compra como invitado | 3478:29140 | Sí | Alta | API |
 | Checkout: sesión sin dirección guardada | 3639:38538 | Sí | Alta | API |
-| Checkout: "¿Cómo quieres continuar?" (con tu cuenta o como invitado) y aviso "Ya puedes realizar tu compra" | Video del flujo de UX | Sí | Video de UX | API |
-| Checkout: retiro en tienda con "Información personal" | Video del flujo de UX | Sí | Video de UX | API |
+| Checkout: "¿Cómo quieres continuar?" (con tu cuenta o como invitado) y aviso "Ya puedes realizar tu compra" | Sí | Sí | Alta | API |
+| Checkout: retiro en tienda con "Información personal" | Sí | Sí | Alta | API |
 | Pantalla de espera de la compra | 3495:18208 | Sí | Alta | — |
 | Confirmación de compra | 1563:10247 | Sí | Alta | API: número de pedido y montos calculados por Backend |
 | Pago con pasarela (Webpay, Mercado Pago) | Como medios de pago en el checkout | Posible desarrollo, sin compromiso | — | Necesita endpoints nuevos en Backend |
@@ -47,7 +46,7 @@ Estados que agregamos aunque no estaban diseñados: carga, error con "Reintentar
 | Flujo | Estado |
 | --- | --- |
 | Inicio → Catálogo o búsqueda → Ficha → Carrito → Checkout → Espera → Confirmación | Implementado con la API. El pedido se crea pendiente de pago; la pasarela es un posible desarrollo |
-| Checkout: elegir entre la cuenta o la compra como invitado (correo y "Enviar") | Implementado según el video de UX |
+| Checkout: elegir entre la cuenta o la compra como invitado (correo y "Enviar") | Implementado |
 | Despacho a domicilio o retiro en tienda (con información personal y RUT) | Implementado |
 | Código de descuento | Implementado |
 | Crear cuenta → "¡Ya casi estás dentro!" → enlace del correo → cuenta lista o enlace vencido | Implementado. Falta confirmar con Backend el enlace que trae el correo (`/verificar-correo?token=`) |

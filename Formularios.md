@@ -7,9 +7,9 @@
 | --- | --- | --- | --- | --- |
 | Iniciar sesión (modal y checkout) | Sí | Sí | Correo válido y contraseña | `POST /auth/login` |
 | Crear cuenta | Sí | Sí | Nombre, apellido, correo, contraseña de al menos 8 caracteres, confirmación y términos | `POST /auth/registro` |
-| Comprar como invitado (desplegable "Comprar como invitado" del checkout, botón "Enviar") | Sí, en el video del flujo de UX | Sí | Correo válido | `POST /pedidos/invitado` |
+| Comprar como invitado (desplegable "Comprar como invitado" del checkout, botón "Enviar") | Sí | Sí | Correo válido | `POST /pedidos/invitado` |
 | Información de envío (despacho) | Sí | Sí | Nombre, primer apellido, RUT con dígito verificador, dirección, numeración, depto, región, comuna, ciudad y celular chileno; que la comuna tenga despacho. Segundo apellido y código postal son opcionales (el código postal, si se escribe, debe tener 7 dígitos) | `POST /envios/cotizar`, `POST /pedidos` |
-| Información personal (retiro en tienda) | Sí, en el video del flujo de UX | Sí | Nombre, primer apellido, RUT con dígito verificador y teléfono; segundo apellido opcional | `POST /pedidos`, `POST /pedidos/invitado` |
+| Información personal (retiro en tienda) | Sí | Sí | Nombre, primer apellido, RUT con dígito verificador y teléfono; segundo apellido opcional | `POST /pedidos`, `POST /pedidos/invitado` |
 | Método de envío y de pago | Sí | Sí | Aceptar los términos (el botón "Pagar ahora" queda gris hasta aceptarlos) | Va en el pedido |
 | Código de descuento | Sí | Sí | Que el código exista, esté vigente y alcance el monto mínimo (lo valida Backend) | `POST /cupones/validar` |
 | Buscador | Sí | Sí | Al menos 2 caracteres, igual que la API | `GET /libros?q=` |
